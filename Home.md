@@ -1,4 +1,4 @@
 Welcome to the Rudix wiki!
 
-* [wiki/FAQ](FAQ)
-* [wiki/Developer](Developer)
+* [FAQ](wiki/FAQ)
+* [Developer](wiki/Developer)
