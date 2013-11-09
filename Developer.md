@@ -72,6 +72,9 @@ Otherwise you will get an error like this:
 
 ## Old Issues ##
 
+Old problems that you can find when you are trying to build packages for Rudix.
+Mostly of theses problems occurred in 2009.
+
 ### libtool vs glibtool
 
 On previous releases of OS X (Snow Leopard, Lion?)
@@ -134,4 +137,31 @@ When building source code with `-arch i386 -arch ppc`, gcc stops with error.
 gcc-4.0: -E, -S, -save-temps and -M options are not allowed with multiple -arch flags
 </pre>
 
-Fix: configure --disable-dependency-tracking.
+Fix: `configure --disable-dependency-tracking`. See http://yano.wasteonline.net/software/developer/apple_TN2137.pdf
+
+### Symbol not found: _environ
+
+<pre>
+msgcat 
+dyld: Symbol not found: _environ
+  Referenced from: /usr/local/lib/libgettextlib-0.17.dylib
+  Expected in: flat namespace
+Trace/BPT trap
+</pre>
+
+On all Unixes (extern char **environ) is exported, But in Mac OS X (Leopard and above) this symbol is not declared.
+<pre>
+nm /usr/local/lib/libgettextlib-0.17.dylib | grep environ
+         U _environ
+</pre>
+
+Fix:
+
+<pre>
+#ifdef __APPLE__
+#include <crt_externs.h>
+#define environ (*_NSGetEnviron())
+#else
+extern char **environ;
+#endif /* __APPLE __ */
+</pre>
