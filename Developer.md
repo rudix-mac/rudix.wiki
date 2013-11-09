@@ -72,8 +72,7 @@ Otherwise you will get an error like this:
 
 ## Old Issues ##
 
-Old problems that you can find when you are trying to build packages for Rudix.
-Mostly of theses problems occurred in 2009.
+Old problems (from 2009) that you can find when you are trying to build packages for Rudix.
 
 ### libtool vs glibtool
 
@@ -165,3 +164,16 @@ Fix:
 extern char **environ;
 #endif /* __APPLE __ */
 </pre>
+
+### Library not loaded
+
+<pre>
+wget 
+dyld: Library not loaded: /usr/local/lib/libintl.8.dylib
+  Referenced from: /usr/local/bin/wget
+  Reason: image not found
+Trace/BPT trap
+</pre>
+
+Wo wget needs `libintl.8.dylib`.
+Fix: Install gettext package.
