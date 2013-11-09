@@ -68,3 +68,21 @@ Otherwise you will get an error like this:
     Undefined symbols for architecture x86_64:
       "_FSFindFolder", referenced from:
           l001 in libglib-2.0.a(gutils.o)
+
+#### libtool vs glibtool (Old issue)
+
+On previous releases of OS X (Snow Leopard, Lion?)
+Comes with two flavors of "libtool" the Apple libtool (libtool) or the GNU libtool (glibtool).
+And problems can arise if the package expects glibtool for the command libtool, like this:
+
+<pre>
+libtool --tag=CC --mode=compile gcc -c -Ilibmaa -DHAVE_CONFIG_H -g -O2 -Wall -DUSE_PLUGIN  -DDICT_PLUGIN_PATH=\"/usr/local/libexec/\" -DDICT_DICTIONARY_PATH=\"/usr/local/share/\" -DDICT_VERSION=\"1.11.0\" -DDICT_CONFIG_PATH=\"/usr/local/etc/\" -I. -I. net.c -o net.o
+libtool: unknown option character `-' in: --tag=CC
+Usage: libtool -static [-] file [...] [-filelist listfile[,dirname]] [-arch_only arch] [-sacLT]
+Usage: libtool -dynamic [-] file [...] [-filelist listfile[,dirname]] [-arch_only arch] [-o output] [-install_name name] [-compatibility_version #] [-current_version #] [-seg1addr 0x#] [-segs_read_only_addr 0x#] [-segs_read_write_addr 0x#] [-seg_addr_table ] [-seg_addr_table_filename ] [-all_load] [-noall_load]
+make[1]: *** [net.o] Error 1
+</pre>
+
+How to fix? Force to use `glibtool` like this:
+
+        env LIBTOOL=glibtool ./configure
