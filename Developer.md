@@ -1,4 +1,6 @@
-## Create Port ##
+## How to Create a new Port ##
+
+Here's how to “adopt” or create a new port for Rudix. In this example, we're adopting GNU gcal from http://www.gnu.org/software/gcal/.
 
     cd Ports/
     ../Library/create_port.py \
@@ -12,6 +14,8 @@
 
 ### Makefile
 
+Here's what you find in Ports/gcal/Makefile:
+
     include ../../Library/GNU.mk
     
     Title=          GNU gcal
@@ -22,6 +26,8 @@
     Source=         $(Name)-$(Version).tar.bz2
 
 ### Description
+
+Here's what you find in Ports/gcal/Description:
 
     Gcal is a program for calculating and printing calendars.
     
@@ -37,7 +43,7 @@
     	sudo rudix install gcal
     	gcal --help
 
-## Build Dependence
+## Notes on Build Dependencies
 ### GetText/LibIntl (static-gettext or static-libintl)
 
     BuildRequires += $(LibDir)/libintl.la # static-gettext
@@ -70,7 +76,7 @@ Otherwise you will get an error like this:
           l001 in libglib-2.0.a(gutils.o)
 
 
-## Old Issues ##
+## Old Issues (from 2009) ##
 
 Old problems (from 2009) that you can find when you are trying to build packages for Rudix.
 
