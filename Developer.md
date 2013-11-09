@@ -175,5 +175,6 @@ dyld: Library not loaded: /usr/local/lib/libintl.8.dylib
 Trace/BPT trap
 </pre>
 
-Wo wget needs `libintl.8.dylib`.
-Fix: Install gettext package.
+Wget needs `libintl.8.dylib`.
+
+Fix: Install `gettext` package, that provides libtinl.
