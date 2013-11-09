@@ -69,7 +69,10 @@ Otherwise you will get an error like this:
       "_FSFindFolder", referenced from:
           l001 in libglib-2.0.a(gutils.o)
 
-#### libtool vs glibtool (Old issue)
+
+## Old Issues ##
+
+#### libtool vs glibtool
 
 On previous releases of OS X (Snow Leopard, Lion?)
 Comes with two flavors of "libtool" the Apple libtool (libtool) or the GNU libtool (glibtool).
@@ -86,3 +89,22 @@ make[1]: *** [net.o] Error 1
 How to fix? Force to use `glibtool` like this:
 
         env LIBTOOL=glibtool ./configure
+
+### Undefined symbols ...$UNIX2003
+
+“When you #include <stdlib.h>, unless you #define
+_NONSTD_SOURCE, the symbol putenv is renamed, using asm, to putenv$UNIX2003.”
+
+<pre>
+Undefined symbols for architecture i386:
+  "_rpl_putenv$UNIX2003", referenced from:
+      _main in date.o
+ld: symbol(s) not found for architecture i386
+collect2: ld returned 1 exit status
+Undefined symbols for architecture ppc:
+  "_rpl_putenv$UNIX2003", referenced from:
+      _main in date.o
+ld: symbol(s) not found for architecture ppc
+</pre>
+
+See http://www.mail-archive.com/bug-gnulib@gnu.org/msg08420.html
