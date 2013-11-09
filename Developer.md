@@ -72,7 +72,7 @@ Otherwise you will get an error like this:
 
 ## Old Issues ##
 
-#### libtool vs glibtool
+### libtool vs glibtool
 
 On previous releases of OS X (Snow Leopard, Lion?)
 Comes with two flavors of "libtool" the Apple libtool (libtool) or the GNU libtool (glibtool).
@@ -108,3 +108,21 @@ ld: symbol(s) not found for architecture ppc
 </pre>
 
 See http://www.mail-archive.com/bug-gnulib@gnu.org/msg08420.html
+
+### SSE instruction set not enabled
+
+<pre>
+/usr/lib/gcc/i686-apple-darwin9/4.0.1/include/xmmintrin.h:35:3:error:
+#error "SSE instruction set not enabled"
+</pre>
+
+or
+
+<pre>
+xmm_quantize_sub.c:37:23: error: xmmintrin.h: No such file or directory
+xmm_quantize_sub.c:40: error: syntax error before '__m128'
+</pre>
+
+Fix: Build for Pentium4 CPU (-arch pentium4) or pass `-arch i686 -msse2` to CFLAGS.
+
+Note that `-arch pentium4` means "Intel Pentium4 with MMX, SSE and SSE2".
