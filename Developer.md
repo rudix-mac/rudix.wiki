@@ -126,3 +126,12 @@ xmm_quantize_sub.c:40: error: syntax error before '__m128'
 Fix: Build for Pentium4 CPU (-arch pentium4) or pass `-arch i686 -msse2` to CFLAGS.
 
 Note that `-arch pentium4` means "Intel Pentium4 with MMX, SSE and SSE2".
+
+### ... options are not allowed with multiple -arch
+
+When building source code with `-arch i386 -arch ppc`, gcc stops with error.
+<pre>
+gcc-4.0: -E, -S, -save-temps and -M options are not allowed with multiple -arch flags
+</pre>
+
+Fix: configure --disable-dependency-tracking.
