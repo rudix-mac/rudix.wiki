@@ -1,3 +1,31 @@
+## Using Rudix to compile and install software ##
+
+### Installing software by creating a package ###
+
+    cd Ports/zsync
+    make pkg
+    open zsync-0.6.2.pkg
+
+### Installing software without creating a package ###
+
+Installing on `~/.local` (`$HOME/.local`) -- doesn't requires root!
+
+    cd Ports/zsync
+    make Prefix=$HOME/.local build
+    make Prefix=$HOME/.local DestDir= install
+
+Installing on `/usr/local` -- requires root!
+
+    cd Ports/zsync
+    make build
+    sudo make DestDir= install
+
+Installing on `/opt/zsync` -- requires root!
+
+    cd Ports/zsync
+    make Prefix=/opt/zsync build
+    sudo make DestDir= install
+
 ## How to Create a new Port ##
 
 Here's how to “adopt” or create a new port for Rudix. In this example, we're adopting GNU gcal from http://www.gnu.org/software/gcal/.
