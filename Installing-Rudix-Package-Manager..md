@@ -1,4 +1,4 @@
-# Alternative methods to install Rudix Package Manager.
+Alternative methods to install Rudix Package Manager.
 
 ## easy_install
 
