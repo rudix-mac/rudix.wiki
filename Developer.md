@@ -1,6 +1,12 @@
+# Developer's corner
+
+If you want to know how to use the Rudix Build System and create new ports, this is the place for it.
+
 ## Using Rudix to compile and install software ##
 
 ### Installing software by creating a package ###
+
+First of all, you have to have `Xcode` or `Command Line Tools` installed. Then, if you want to create a package for `zsync`, do:
 
     cd Ports/zsync
     make pkg
@@ -40,9 +46,9 @@ Here's how to “adopt” or create a new port for Rudix. In this example, we're
         --site http://www.gnu.org/software/gcal/ \
         --description 'Gcal is a program for calculating and printing calendars'
 
-### Makefile
+### The Makefile
 
-Here's what you find in Ports/gcal/Makefile:
+Here's what the `Ports/gcal/Makefile` file looks like:
 
     include ../../Library/GNU.mk
     
@@ -53,25 +59,8 @@ Here's what you find in Ports/gcal/Makefile:
     URL=            http://ftp.gnu.org/gnu/gcal/
     Source=         $(Name)-$(Version).tar.bz2
 
-### Description
-
-Here's what you find in Ports/gcal/Description:
-
-    Gcal is a program for calculating and printing calendars.
-    
-    * Site: http://www.gnu.org/software/gcal/
-    * License: GPL
-    
-    Release Notes:
-    
-    * Adopted GNU gcal version 3.6.2
-    
-    Installation and usage:
-    
-    	sudo rudix install gcal
-    	gcal --help
-
 ## Notes on Build Dependencies
+
 ### GetText/LibIntl (static-gettext or static-libintl)
 
     BuildRequires += $(LibDir)/libintl.la # static-gettext
