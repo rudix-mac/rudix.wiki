@@ -1,3 +1,5 @@
+Documentation is the hardest part of any project, help us!
+
 * [Documentation](wiki/Documentation)
 * [Developer](wiki/Developer)
   * [old build issues](wiki/OldBuildIssues)
