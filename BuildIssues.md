@@ -1,3 +1,31 @@
+When building pkg-config with included glib:
+```
+Undefined symbols for architecture x86_64:
+  "_CFRelease", referenced from:
+      _find_folder in libglib-2.0.a(libglib_2_0_la-gutils.o)
+  "_CFStringGetCString", referenced from:
+      _find_folder in libglib-2.0.a(libglib_2_0_la-gutils.o)
+  "_CFStringGetCStringPtr", referenced from:
+      _find_folder in libglib-2.0.a(libglib_2_0_la-gutils.o)
+  "_CFStringGetLength", referenced from:
+      _find_folder in libglib-2.0.a(libglib_2_0_la-gutils.o)
+  "_CFURLCopyFileSystemPath", referenced from:
+      _find_folder in libglib-2.0.a(libglib_2_0_la-gutils.o)
+  "_CFURLCreateFromFSRef", referenced from:
+      _find_folder in libglib-2.0.a(libglib_2_0_la-gutils.o)
+  "_FSFindFolder", referenced from:
+      _find_folder in libglib-2.0.a(libglib_2_0_la-gutils.o)
+  "_kCFAllocatorSystemDefault", referenced from:
+      _find_folder in libglib-2.0.a(libglib_2_0_la-gutils.o)
+```
+
+Solution:
+```
+LdFlags += -framework CoreFoundation	# CFRelease
+LdFlags += -framework Carbon		# FSFindFolder
+```
+
+
 Old problems from the time of 2005-2009 that you could have found when you were trying to build packages.
 
 # libtool vs glibtool
