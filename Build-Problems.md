@@ -26,6 +26,7 @@ LdFlags += -framework Carbon		# FSFindFolder
 ```
 
 
+# OLD
 Old problems from the time of 2005-2009 that you could have found when you were trying to build packages.
 
 # libtool vs glibtool
