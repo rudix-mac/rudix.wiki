@@ -1,6 +1,4 @@
-# Zsync
-
-## Files
+# Files
 <pre>
 /usr/local/bin/zsync
 /usr/local/bin/zsyncmake
@@ -12,5 +10,5 @@
 /usr/local/share/man/man1/zsyncmake.1
 </pre>
 
-## Changes
+# Changes
 * Updated to version 0.6.2
