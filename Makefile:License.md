@@ -1,6 +1,6 @@
-`License: <Identifier>`
-
 Identify what license the software uses.
+
+`License: <Identifier>`
 
 Select the right license Identifier from https://spdx.org/licenses/
 Note that it is OK to use the deprecated license identifiers,
