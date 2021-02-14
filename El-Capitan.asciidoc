@@ -466,7 +466,7 @@
 
 |  https://raw.githubusercontent.com/rudix-mac/packages/master/libev-4.33-macos10.11.pkg[libev-4.33-macos10.11.pkg]
 |  Libev 4.33
-|  BSD|GPLv2+
+|  BSD,GPLv2+
 |  http://software.schmorp.de/pkg/libev[software.schmorp.de/pkg/libev]
 
 |  https://raw.githubusercontent.com/rudix-mac/packages/master/libevent-2.1.12-macos10.11.pkg[libevent-2.1.12-macos10.11.pkg]
